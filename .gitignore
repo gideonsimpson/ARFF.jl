@@ -35,10 +35,11 @@ Manifest.toml
 # image files
 *.gif
 
-# output files from cluster
+# output files
 *.out
+*.zip
 
-# data from picotte
+# data from
 data
 
 # output files

@@ -29,7 +29,7 @@ Solve the regularized linear system using the normal equations.
 * `λ = 1e-8` - Regularization parameter
 """
 function solve_normal!(β::AbstractVecOrMat{TY}, S::AbstractMatrix{TY}, y_data::AbstractVecOrMat{TY}; λ=1e-8) where {TY<:Number}
-    N = length(y_data)
+    N = size(S, 1)
     
     β .= (S' * S + λ * N * I) \ (S' * y_data)
 
@@ -49,7 +49,7 @@ Solve the regularized linear system using the SVD.
 function solve_normal_svd!(β::AbstractVecOrMat{TY}, S::AbstractMatrix{TY}, y_data::AbstractVecOrMat{TY}; λ=1e-8) where {TY<:Number}
 
     F = svd(S)
-    N = length(y_data)
+    N = size(S, 1)
 
     β .= F.V * diagm(@. F.S / (F.S^2 + λ * N)) * F.U' * y_data;
 
