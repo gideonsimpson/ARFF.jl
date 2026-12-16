@@ -24,6 +24,24 @@ function (ϕ::ActivationFunction{TB})(x::Vector{TR}, ω::Vector{TR}) where {TB<:
     return ϕ.σ(x⋅ω)
 end
 
+"""
+    (ϕ::ActivationFunction)(x::TR, ω::Vector{TR})
+
+Evaluate an activation function for a one-dimensional input without constructing
+a temporary input vector.
+"""
+function (ϕ::ActivationFunction{TB})(
+    x::TR,
+    ω::Vector{TR},
+) where {TB<:Number,TR<:AbstractFloat}
+
+    length(ω) == 1 ||
+        throw(DimensionMismatch(
+            "Scalar input requires a one-dimensional frequency"
+        ))
+
+    return ϕ.σ(x * ω[1])
+end
 
 """
     fourier(z)

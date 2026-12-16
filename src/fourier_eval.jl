@@ -13,6 +13,33 @@ function (F::ScalarFourierModel{TR,TY,TI,TA})(x::Vector{TR}) where {TY<:Number,T
 
 end
 
+"""
+    (F::ScalarFourierModel)(x::TR)
+
+Evaluate a scalar-output Fourier feature model with one-dimensional input
+without allocating an input vector.
+"""
+function (F::ScalarFourierModel{TR,TY,TI,TA})(
+    x::TR,
+) where {
+    TY<:Number,
+    TR<:AbstractFloat,
+    TI<:Integer,
+    TA<:ActivationFunction{TY},
+}
+    F.dx == 1 ||
+        throw(DimensionMismatch(
+            "Scalar input requires a model with input dimension 1"
+        ))
+
+    y = zero(TY)
+
+    for (β, ω) in F
+        y += β * F.ϕ(x, ω)
+    end
+
+    return y
+end
 
 """
     (F::VectorFourierModel{TR,TY,TI,TA})(x::Vector{TR}) where {TY<:Number,TR<:AbstractFloat,TI<:Integer,TA<:ActivationFunction{TY}}
