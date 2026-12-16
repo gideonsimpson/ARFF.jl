@@ -52,6 +52,8 @@ function fourier(z)
     return exp(im * z) 
 end
 
+fourier(z::Real) = cis(z)
+
 """
     sigmoid(z)
 
