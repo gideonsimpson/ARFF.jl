@@ -39,20 +39,18 @@ end
 """
     _robust_svd(S::AbstractMatrix)
 
-Compute the singular value decomposition (SVD) of `S` using the
-default SVD algorithm.
+Compute the singular value decomposition (SVD) of `S` using the default SVD
+algorithm.
 
-If the default algorithm fails with a positive LAPACK error code
-and all entries of `S` are finite, retry the decomposition using
-`LinearAlgebra.QRIteration()`.
+If the default algorithm fails with a positive LAPACK error code and all entries
+of `S` are finite, retry the decomposition using `LinearAlgebra.QRIteration()`.
 
-This fallback is intended to handle occasional convergence failures
-of the divide-and-conquer SVD algorithm, particularly for numerically
-rank-deficient or highly ill-conditioned design matrices.
+This fallback is intended to handle occasional convergence failures of the
+divide-and-conquer SVD algorithm, particularly for numerically rank-deficient or
+highly ill-conditioned design matrices.
 
-A warning is emitted when the fallback is invoked. All other
-exceptions, including failures of the fallback algorithm, are
-propagated to the caller.
+A warning is emitted when the fallback is invoked. All other exceptions,
+including failures of the fallback algorithm, are propagated to the caller.
 
 The input matrix `S` is not modified.
 
@@ -82,12 +80,12 @@ Solve the regularized least-squares problem
 
     (1/N) * ‖Sβ - y_data‖² + λ * ‖β‖²,
 
-where `N = size(S, 1)`, using the singular value decomposition
-of the design matrix `S`.
+where `N = size(S, 1)`, using the singular value decomposition of the design
+matrix `S`.
 
-The SVD formulation avoids explicitly forming the normal matrix
-`S' * S`. If the default SVD algorithm fails to converge, the
-decomposition is retried using QR iteration via [`_robust_svd`](@ref).
+The SVD formulation avoids explicitly forming the normal matrix `S' * S`. If the
+default SVD algorithm fails to converge, the decomposition is retried using QR
+iteration via the internal helper function `_robust_svd`.
 
 # Arguments
 - `β`: Vector or matrix in which the regression coefficients are stored.
